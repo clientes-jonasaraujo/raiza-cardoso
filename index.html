@@ -32,7 +32,7 @@
   .preco-cedo{margin-top:1.4rem; display:flex; flex-wrap:wrap; gap:.4rem 1rem; align-items:baseline}
   .btn{display:inline-block; padding:.9rem 1.55rem; border-radius:999px; text-decoration:none; font-weight:700; background:var(--destaque); color:#fff8ec; border:1.5px solid var(--destaque)}
   .btn:hover{background:var(--tinta); border-color:var(--tinta)}
-  .fixo{position:fixed; right:1rem; bottom:1rem; background:#1f3017; color:#fff; border:none; z-index:20; box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .fixo{position:fixed; right:max(1rem, calc((100vw - 1320px)/2 + 2rem)); bottom:1rem; background:#1f3017; color:#fff; border:none; z-index:20; box-shadow:0 8px 24px rgba(0,0,0,.25)}
   section{padding:3.6rem 0; border-top:1px solid var(--linha)}
   section h2{font-size:clamp(1.6rem,3.4vw,2.3rem); font-weight:800; margin-bottom:1.5rem; position:relative; padding-bottom:.6rem}
   section h2::after{content:""; position:absolute; left:0; bottom:0; width:52px; height:3px; border-radius:2px; background:var(--destaque)}
@@ -47,7 +47,8 @@
   .faq-q{all:unset; box-sizing:border-box; cursor:pointer; display:flex; justify-content:space-between; align-items:baseline; gap:1rem; width:100%;  font-weight:700; font-family:"Bricolage Grotesque",sans-serif; font-size:1.05rem}
   .faq-icone{color:var(--destaque); font-weight:400; transition:transform .35s}
   .faq-item.aberto .faq-icone{transform:rotate(45deg)}
-  .faq-a{display:grid; grid-template-rows:0fr; transition:grid-template-rows .45s cubic-bezier(.22,.61,.36,1)}
+  .faq-item.aberto .faq-a{grid-template-rows:1fr}
+.faq-a{display:grid; grid-template-rows:0fr; transition:grid-template-rows .45s cubic-bezier(.22,.61,.36,1)}
   .faq-a-in{overflow:hidden; min-height:0}
   .faq-a p{margin-top:.6rem; color:#3c4234; max-width:720px}
 
@@ -56,6 +57,7 @@
   .final{text-align:center; max-width:700px; margin:0 auto}
   .final h2::after{left:50%; transform:translateX(-50%)}
   .final .intro{margin-left:auto; margin-right:auto}
+  .final .frase-maior{font-size:1.3rem; font-weight:600; color:var(--tinta); line-height:1.4}
   footer{border-top:1px solid var(--linha); padding:2rem 0 1.2rem; color:var(--suave); font-size:.92rem}
   @media (max-width:760px){ footer{padding-bottom:5.2rem} }
   footer strong{color:var(--tinta)}
@@ -72,11 +74,15 @@
 @media (prefers-reduced-motion: reduce){.revelar{opacity:1;transform:none;transition:none}}
 
 
+  .colunas.quadro{align-items:stretch}
+  .colunas.quadro .miolo{display:flex; flex-direction:column; gap:1.2rem; height:100%}
+  .colunas.quadro .btn-secao{margin-top:auto; align-self:flex-start}
+  .colunas.inv{grid-template-columns:.8fr 1.5fr}
   .colunas.inv .foto-lado{grid-column:1}
   .colunas.inv .miolo{grid-column:2}
   .colunas.estica{align-items:stretch}
   .colunas.estica .miolo{height:100%}
-  .colunas.estica .texto{justify-content:space-between}
+  .colunas.estica .texto{justify-content:space-between; gap:1.1rem}
   @media (max-width:760px){ .colunas.inv .foto-lado{grid-column:1} .colunas.inv .miolo{grid-column:1} }
 
   img{-webkit-user-drag:none; -webkit-touch-callout:none; user-select:none}
@@ -132,7 +138,7 @@
 
   <section>
     <h2 class="revelar">Como funciona</h2>
-    <div class="colunas">
+    <div class="colunas quadro">
     <img class="foto-lado revelar-foto" src="fotos/raiza-consultorio.jpg" alt="Raiza Cardoso em seu consultório">
     <div class="miolo grade">
       <article class="cartao revelar">
@@ -147,6 +153,7 @@
         <h3>Sigilo</h3>
         <p>Tudo o que é conversado é protegido pelo sigilo profissional, conforme o Código de Ética do Psicólogo, respeitando os limites éticos e legais.</p>
       </article>
+      <a class="btn btn-secao revelar a3" href="https://wa.me/5521997431961?text=Ol%C3%A1!%20Vim%20pelo%20seu%20site%20e%20quero%20saber%20mais%20sobre%20a%20psicoterapia.">Conversar pelo WhatsApp</a>
     </div>
     </div>
   </section>
@@ -180,7 +187,7 @@
   <section id="agendar">
     <div class="final revelar">
       <h2 class="revelar">Será um prazer receber você</h2>
-      <p class="intro">Se você sente que é o momento de olhar com mais atenção para suas questões, sua história e seus sentimentos, a psicoterapia pode ser um espaço para iniciar esse percurso.</p>
+      <p class="intro"><span class="frase-maior">Se você sente que é o momento de olhar com mais atenção para suas questões, sua história e seus sentimentos,</span> a psicoterapia pode ser um espaço para iniciar esse percurso.</p>
       <a class="btn" href="https://wa.me/5521997431961?text=Ol%C3%A1!%20Vim%20pelo%20seu%20site%20e%20quero%20saber%20mais%20sobre%20a%20psicoterapia.">Conversar pelo WhatsApp</a>
     </div>
   </section>
