@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
-  :root{--papel:#fff8ea; --tinta:#1f3017; --suave:#5d6c54; --linha:#e7dfc8; --destaque:#9a4a21; --amarelo:#f2b705}
+  :root{--papel:#fff8ea; --tinta:#1f3017; --suave:#5d6c54; --linha:#e7dfc8; --destaque:#9a4a21; --amarelo:#f2b705; --cartao:#f4eee1}
   *{box-sizing:border-box; margin:0; padding:0}
   body{background:var(--papel); color:var(--tinta); font-family:"DM Sans",sans-serif; line-height:1.55; font-size:17px}
   h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif; line-height:1.1}
@@ -23,12 +23,12 @@
   .publicos{margin-top:.55rem; font-size:1.05rem; color:#3c4234}
   @media (max-width:480px){ .publicos br{display:none} }
   .hero .quem{margin-top:1.1rem; font-size:1.05rem; color:#3c4234; max-width:560px}
-  .hero img{width:100%; border-radius:20px; display:block; aspect-ratio:4/4.4; object-fit:cover}
+  .hero img{width:100%; border-radius:999px 999px 20px 20px; display:block; aspect-ratio:4/4.4; object-fit:cover}
   .colunas{display:grid; grid-template-columns:1.5fr .8fr; gap:2.2rem; align-items:start}
-  .colunas .foto-lado{grid-column:2; grid-row:1; width:100%; border-radius:16px; display:block; aspect-ratio:4/5; object-fit:cover; object-position:center 22%}
+  .colunas .foto-lado{grid-column:2; grid-row:1; width:100%; border-radius:24px; display:block; aspect-ratio:4/5; object-fit:cover; object-position:center 22%}
   .colunas .miolo{grid-column:1; grid-row:1; min-width:0}
   .colunas .grade{grid-template-columns:1fr}
-  .colunas .texto{max-width:none}
+  .colunas .texto{max-width:none; background:var(--cartao); border-radius:24px; padding:1.6rem 1.7rem}
   .preco-cedo{margin-top:1.4rem; display:flex; flex-wrap:wrap; gap:.4rem 1rem; align-items:baseline}
   .btn{display:inline-block; padding:.9rem 1.55rem; border-radius:999px; text-decoration:none; font-weight:700; background:var(--destaque); color:#fff8ec; border:1.5px solid var(--destaque)}
   .btn:hover{background:var(--tinta); border-color:var(--tinta)}
@@ -38,7 +38,7 @@
   section h2::after{content:""; position:absolute; left:0; bottom:0; width:52px; height:3px; border-radius:2px; background:var(--destaque)}
   section .intro{color:#3c4234; max-width:700px; margin:-.7rem 0 1.8rem}
   .grade{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.1rem}
-  .cartao{background:#fff; border:1px solid var(--linha); border-radius:16px; padding:1.3rem}
+  .cartao{background:var(--cartao); border:none; border-radius:24px; padding:1.6rem}
   .cartao h3{font-size:1.15rem; margin-bottom:.45rem}
   .cartao p{font-size:.96rem; color:#4a5040}
   .cartao .frase{font-family:"Bricolage Grotesque",sans-serif; font-weight:600; color:var(--destaque); margin-bottom:.5rem}
@@ -53,8 +53,11 @@
 
   
   
-  .final{text-align:left; max-width:700px}
-  footer{border-top:1px solid var(--linha); padding:2rem 0 5.5rem; color:var(--suave); font-size:.92rem}
+  .final{text-align:center; max-width:700px; margin:0 auto}
+  .final h2::after{left:50%; transform:translateX(-50%)}
+  .final .intro{margin-left:auto; margin-right:auto}
+  footer{border-top:1px solid var(--linha); padding:2rem 0 1.2rem; color:var(--suave); font-size:.92rem}
+  @media (max-width:760px){ footer{padding-bottom:5.2rem} }
   footer strong{color:var(--tinta)}
   @media (max-width:760px){ .hero{grid-template-columns:1fr; padding:2.6rem 0 2.2rem} .hero img{aspect-ratio:4/3} .wrap{padding:0 1.25rem} }
   @media (max-width:1024px){ .hero{gap:1.6rem} .colunas{gap:1.6rem} }
@@ -67,6 +70,20 @@
 .revelar.a2{transition-delay:180ms}
 .revelar.a3{transition-delay:270ms}
 @media (prefers-reduced-motion: reduce){.revelar{opacity:1;transform:none;transition:none}}
+
+
+  .colunas.inv .foto-lado{grid-column:1}
+  .colunas.inv .miolo{grid-column:2}
+  .colunas.estica{align-items:stretch}
+  .colunas.estica .miolo{height:100%}
+  .colunas.estica .texto{justify-content:space-between}
+  @media (max-width:760px){ .colunas.inv .foto-lado{grid-column:1} .colunas.inv .miolo{grid-column:1} }
+
+  img{-webkit-user-drag:none; -webkit-touch-callout:none; user-select:none}
+/* Fotos: fade + zoom suave ao entrar na tela */
+.revelar-foto{opacity:0;transform:scale(1.045);transition:opacity .9s cubic-bezier(.22,.61,.36,1),transform .9s cubic-bezier(.22,.61,.36,1)}
+.revelar-foto.visivel{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.revelar-foto{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -88,7 +105,7 @@
         <a class="btn" href="https://wa.me/5521997431961?text=Ol%C3%A1!%20Vim%20pelo%20seu%20site%20e%20quero%20saber%20mais%20sobre%20a%20psicoterapia.">Conversar pelo WhatsApp</a>
       </div>
     </div>
-    <img src="fotos/raiza-retrato-1.jpg" alt="Retrato de Raiza Cardoso">
+    <img class="revelar-foto" src="fotos/raiza-retrato-1.jpg" alt="Retrato de Raiza Cardoso">
   </div>
 
   <section>
@@ -116,7 +133,7 @@
   <section>
     <h2 class="revelar">Como funciona</h2>
     <div class="colunas">
-    <img class="foto-lado revelar" src="fotos/raiza-consultorio.jpg" alt="Raiza Cardoso em seu consultório">
+    <img class="foto-lado revelar-foto" src="fotos/raiza-consultorio.jpg" alt="Raiza Cardoso em seu consultório">
     <div class="miolo grade">
       <article class="cartao revelar">
         <h3>A fala no centro</h3>
@@ -136,8 +153,8 @@
 
   <section>
     <h2 class="revelar">Sobre Raiza Cardoso</h2>
-    <div class="colunas">
-    <img class="foto-lado revelar" src="fotos/raiza-retrato-2.jpg" alt="Retrato de Raiza Cardoso">
+    <div class="colunas inv estica">
+    <img class="foto-lado revelar-foto" src="fotos/raiza-retrato-2.jpg" alt="Retrato de Raiza Cardoso">
     <div class="miolo texto revelar a1">
       <p>Sou psicóloga clínica, formada pela Universidade Federal de Pernambuco (UFPE) em 2016, e desenvolvo meu trabalho a partir da abordagem psicanalítica. Entendo a prática clínica como um trabalho que exige constante construção — por isso, meu percurso é fundamentado na formação continuada, na análise pessoal e na supervisão clínica.</p>
       <p>Minha trajetória também é marcada pelo diálogo entre a Psicanálise e a Arte. Sou mestre em Estudos Contemporâneos das Artes pela Universidade Federal Fluminense (UFF), onde desenvolvi a pesquisa <em>Duas Atrizes: uma aproximação autoficcional</em>, explorando relações entre o teatro e a Psicanálise. Atualmente, aprofundo minha formação em Psicanálise com crianças no CPPL-PE.</p>
@@ -182,7 +199,7 @@
 <script>
 /* Kit de animação ao rolar (padrão do serviço) */
 (function(){
-  var els=document.querySelectorAll('.revelar');
+  var els=document.querySelectorAll('.revelar,.revelar-foto');
   if(!('IntersectionObserver' in window)){
     els.forEach(function(el){el.classList.add('visivel');});
     return;
@@ -212,6 +229,12 @@
     });
   }
 })();
+</script>
+
+<script>
+/* Protecao das imagens: sem menu de contexto, sem arrastar */
+document.addEventListener('contextmenu', function(e){ if(e.target.closest('img')) e.preventDefault(); });
+document.addEventListener('dragstart', function(e){ if(e.target.closest('img')) e.preventDefault(); });
 </script>
 </body>
 </html>
