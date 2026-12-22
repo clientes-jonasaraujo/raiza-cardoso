@@ -70,6 +70,9 @@
   .final .intro{margin-left:auto; margin-right:auto}
   .final .frase-maior{font-size:1.3rem; font-weight:600; color:var(--tinta); line-height:1.4}
   footer{border-top:1px solid var(--linha); padding:2rem 0 1.2rem; color:var(--suave); font-size:.92rem}
+  footer p+p{margin-top:.45rem}
+  .f-nome{font-family:'Bricolage Grotesque',sans-serif; font-size:1.12rem; color:var(--tinta)}
+  #agendar{padding-top:2.2rem}
   .credito{margin-top:1rem; font-size:.8rem; opacity:.75}
   .credito a{color:inherit; text-decoration:underline; text-underline-offset:3px}
   @media (max-width:760px){
@@ -97,7 +100,7 @@
   .colunas.estica{align-items:stretch}
   .colunas.estica .miolo{height:100%}
   .colunas.estica .texto{justify-content:flex-start; gap:1.1rem}
-  @media (max-width:760px){ .colunas.inv .foto-lado{grid-column:1} .colunas.inv .miolo{grid-column:1} }
+  @media (max-width:760px){ .colunas.inv{grid-template-columns:1fr} .colunas.inv .foto-lado{grid-column:1} .colunas.inv .miolo{grid-column:1} }
 
   img{-webkit-user-drag:none; -webkit-touch-callout:none; user-select:none}
 /* Fotos: fade + zoom suave ao entrar na tela */
@@ -224,8 +227,10 @@
 
 <footer>
   <div class="wrap">
-    <p><strong>Raiza Cardoso</strong> · Psicóloga clínica · CRP 02/20053 · Psicoterapia on-line e presencial</p>
-    <p style="margin-top:.4rem">Atendimento presencial: Galeria Joana d'Arc — Av. Herculano Bandeira, 513, Pina, Recife · On-line para todo o Brasil</p>
+    <p class="f-nome"><strong>Raiza Cardoso</strong></p>
+    <p>Psicóloga clínica · CRP 02/20053 · Psicoterapia on-line e presencial</p>
+    <p>Atendimento presencial: Galeria Joana d'Arc — Av. Herculano Bandeira, 513, Pina, Recife</p>
+    <p>On-line para todo o Brasil</p>
     <p class="credito">Site criado por <a href="https://sites.jonasaraujo.com" target="_blank" rel="noopener">Jonas Araújo</a></p>
   </div>
 </footer>
