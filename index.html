@@ -16,33 +16,40 @@
   .faixa{background:var(--tinta); color:#f7f3ec; text-align:center; font-size:.82rem; padding:.55rem 1rem}
   .faixa strong{color:var(--amarelo)}
   .pendente{background:#fdf0d5; border:1px dashed #b98a1c; border-radius:10px; padding:.5rem .8rem; font-size:.9rem; display:inline-block}
-  .wrap{max-width:1080px; margin:0 auto; padding:0 1.25rem}
+  .wrap{max-width:1320px; margin:0 auto; padding:0 2rem}
   .hero{display:grid; grid-template-columns:1.15fr .85fr; gap:2.2rem; align-items:center; padding:3.6rem 0 3rem}
   .rotulo{font-size:.8rem; letter-spacing:.18em; text-transform:uppercase; color:var(--destaque); font-weight:700; margin-bottom:.9rem}
   .hero h1{font-size:clamp(2.2rem,5.4vw,3.6rem); font-weight:800}
-  .hero .quem{margin-top:1rem; font-size:1.08rem; color:#3c382f; max-width:560px}
+  .hero .quem{margin-top:1rem; font-size:1.08rem; color:#3c4234; max-width:560px}
   .hero img{width:100%; border-radius:20px; display:block; aspect-ratio:4/4.4; object-fit:cover}
-  .foto-secao{width:100%; border-radius:16px; display:block; aspect-ratio:16/10; object-fit:cover; margin-bottom:1.6rem}
+  .colunas{display:grid; grid-template-columns:1.5fr .8fr; gap:2.2rem; align-items:start}
+  .colunas .foto-lado{grid-column:2; grid-row:1; width:100%; border-radius:16px; display:block; aspect-ratio:4/5; object-fit:cover; object-position:center 22%}
+  .colunas .miolo{grid-column:1; grid-row:1; min-width:0}
+  .colunas .grade{grid-template-columns:1fr}
+  .colunas .texto{max-width:none}
   .preco-cedo{margin-top:1.4rem; display:flex; flex-wrap:wrap; gap:1rem; align-items:center}
   .btn{display:inline-block; padding:.9rem 1.55rem; border-radius:999px; text-decoration:none; font-weight:700; background:var(--destaque); color:#fff8ec; border:1.5px solid var(--destaque)}
   .btn:hover{background:var(--tinta); border-color:var(--tinta)}
   .fixo{position:fixed; right:1rem; bottom:1rem; background:#1f3017; color:#fff; border:none; z-index:20; box-shadow:0 8px 24px rgba(0,0,0,.25)}
-  section{padding:3rem 0; border-top:1px solid var(--linha)}
-  section h2{font-size:clamp(1.6rem,3.4vw,2.3rem); font-weight:800; margin-bottom:.7rem}
-  section .intro{color:#3c382f; max-width:700px; margin-bottom:1.8rem}
+  section{padding:3.6rem 0; border-top:1px solid var(--linha)}
+  section h2{font-size:clamp(1.6rem,3.4vw,2.3rem); font-weight:800; margin-bottom:1.5rem; position:relative; padding-bottom:.6rem}
+  section h2::after{content:""; position:absolute; left:0; bottom:0; width:52px; height:3px; border-radius:2px; background:var(--destaque)}
+  section .intro{color:#3c4234; max-width:700px; margin:-.7rem 0 1.8rem}
   .grade{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.1rem}
   .cartao{background:#fff; border:1px solid var(--linha); border-radius:16px; padding:1.3rem}
   .cartao h3{font-size:1.15rem; margin-bottom:.45rem}
-  .cartao p{font-size:.96rem; color:#454138}
+  .cartao p{font-size:.96rem; color:#4a5040}
   .cartao .frase{font-family:"Bricolage Grotesque",sans-serif; font-weight:600; color:var(--destaque); margin-bottom:.5rem}
-  .texto{max-width:760px; color:#33302a; display:flex; flex-direction:column; gap:1rem}
+  .texto{max-width:760px; color:#333a2c; display:flex; flex-direction:column; gap:1rem}
   details{border-bottom:1px solid var(--linha); padding:1rem 0}
   details summary{cursor:pointer; font-weight:700; font-family:"Bricolage Grotesque",sans-serif; font-size:1.05rem}
-  details p{margin-top:.6rem; color:#3c382f; max-width:720px}
+  details p{margin-top:.6rem; color:#3c4234; max-width:720px}
   .final{text-align:left; max-width:700px}
   footer{border-top:1px solid var(--linha); padding:2rem 0 5.5rem; color:var(--suave); font-size:.92rem}
   footer strong{color:var(--tinta)}
-  @media (max-width:760px){ .hero{grid-template-columns:1fr; padding:2.6rem 0 2.2rem} .hero img{aspect-ratio:4/3} }
+  @media (max-width:760px){ .hero{grid-template-columns:1fr; padding:2.6rem 0 2.2rem} .hero img{aspect-ratio:4/3} .wrap{padding:0 1.25rem} }
+  @media (max-width:1024px){ .hero{gap:1.6rem} .colunas{gap:1.6rem} }
+  @media (max-width:760px){ .colunas{grid-template-columns:1fr; gap:1.4rem} .colunas .foto-lado{grid-column:1; grid-row:auto; aspect-ratio:4/3.4} .colunas .miolo{grid-column:1; grid-row:auto} section{padding:2.6rem 0} .preco-cedo{flex-direction:column; align-items:flex-start} .fixo{right:.8rem; bottom:.8rem; padding:.8rem 1.2rem; font-size:.95rem} }
 
 /* Kit de animação ao rolar (padrão do serviço) */
 .revelar{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
@@ -98,8 +105,9 @@
 
   <section>
     <h2 class="revelar">Como funciona</h2>
-    <img class="foto-secao revelar" src="fotos/raiza-consultorio.jpg" alt="Raiza Cardoso em seu consultório">
-    <div class="grade">
+    <div class="colunas">
+    <img class="foto-lado revelar" src="fotos/raiza-consultorio.jpg" alt="Raiza Cardoso em seu consultório">
+    <div class="miolo grade">
       <article class="cartao revelar">
         <h3>A fala no centro</h3>
         <p>Na Psicanálise, você é convidado a falar sobre o que pensa, sente, lembra e sonha, sem precisar organizar o discurso antes. A partir de uma escuta atenta e ética, o trabalho acompanha os sentidos que aparecem na fala, nos sonhos e nas repetições.</p>
@@ -113,15 +121,18 @@
         <p>Tudo o que é conversado é protegido pelo sigilo profissional, conforme o Código de Ética do Psicólogo, respeitando os limites éticos e legais.</p>
       </article>
     </div>
+    </div>
   </section>
 
   <section>
     <h2 class="revelar">Sobre Raiza Cardoso</h2>
-    <img class="foto-secao revelar" src="fotos/raiza-retrato-2.jpg" alt="Retrato de Raiza Cardoso">
-    <div class="texto revelar a1">
+    <div class="colunas">
+    <img class="foto-lado revelar" src="fotos/raiza-retrato-2.jpg" alt="Retrato de Raiza Cardoso">
+    <div class="miolo texto revelar a1">
       <p>Sou psicóloga clínica, formada pela Universidade Federal de Pernambuco (UFPE) em 2016, e desenvolvo meu trabalho a partir da abordagem psicanalítica. Entendo a prática clínica como um trabalho que exige constante construção — por isso, meu percurso é fundamentado na formação continuada, na análise pessoal e na supervisão clínica.</p>
       <p>Minha trajetória também é marcada pelo diálogo entre a Psicanálise e a Arte. Sou mestre em Estudos Contemporâneos das Artes pela Universidade Federal Fluminense (UFF), onde desenvolvi a pesquisa <em>Duas Atrizes: uma aproximação autoficcional</em>, explorando relações entre o teatro e a Psicanálise. Atualmente, aprofundo minha formação em Psicanálise com crianças no CPPL-PE.</p>
       <p>Atendo crianças, adolescentes e adultos, considerando as particularidades de cada fase da vida e a singularidade de cada sujeito.</p>
+    </div>
     </div>
   </section>
 
