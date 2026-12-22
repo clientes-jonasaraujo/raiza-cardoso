@@ -26,6 +26,8 @@
   .hero img{width:100%; border-radius:999px 999px 20px 20px; display:block; aspect-ratio:4/4; object-fit:cover; object-position:center 0%}
   .colunas{display:grid; grid-template-columns:1.5fr .8fr; gap:2.2rem; align-items:start}
   .colunas .foto-lado{grid-column:2; grid-row:1; width:100%; border-radius:24px; display:block; aspect-ratio:4/5; object-fit:cover; object-position:center 22%}
+  .espaco-fotos{display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin-top:1.6rem}
+  .espaco-fotos img{width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:24px; display:block}
   .colunas .miolo{grid-column:1; grid-row:1; min-width:0}
   .colunas .grade{grid-template-columns:1fr}
   .colunas .texto{max-width:none; background:var(--cartao); border-radius:24px; padding:1.6rem 1.7rem}
@@ -59,7 +61,8 @@
   .final .intro{margin-left:auto; margin-right:auto}
   .final .frase-maior{font-size:1.3rem; font-weight:600; color:var(--tinta); line-height:1.4}
   footer{border-top:1px solid var(--linha); padding:2rem 0 1.2rem; color:var(--suave); font-size:.92rem}
-  @media (max-width:760px){ footer{padding-bottom:5.2rem} }
+  @media (max-width:760px){
+    .espaco-fotos{grid-template-columns:1fr} footer{padding-bottom:5.2rem} }
   footer strong{color:var(--tinta)}
   @media (max-width:760px){ .hero{grid-template-columns:1fr; padding:2.6rem 0 2.2rem} .hero img{aspect-ratio:4/3} .wrap{padding:0 1.25rem} }
   @media (max-width:1024px){ .hero{gap:1.6rem} .colunas{gap:1.6rem} }
@@ -82,7 +85,7 @@
   .colunas.inv .miolo{grid-column:2}
   .colunas.estica{align-items:stretch}
   .colunas.estica .miolo{height:100%}
-  .colunas.estica .texto{justify-content:space-between; gap:1.1rem}
+  .colunas.estica .texto{justify-content:flex-start; gap:1.1rem}
   @media (max-width:760px){ .colunas.inv .foto-lado{grid-column:1} .colunas.inv .miolo{grid-column:1} }
 
   img{-webkit-user-drag:none; -webkit-touch-callout:none; user-select:none}
@@ -98,7 +101,7 @@
 
   <div class="hero">
     <div>
-      <p class="rotulo">Psicoterapia · On-line e presencial</p>
+      <p class="rotulo">Psicoterapia em Recife · On-line e presencial</p>
       <h1 class="revelar">Um espaço de escuta para cada fase da vida.</h1>
       <p class="quem revelar a1"><strong>Raiza Cardoso</strong> · Psicóloga clínica · CRP 02/20053</p>
       <p class="publicos revelar a2">Psicoterapia com orientação psicanalítica<br>
@@ -159,6 +162,16 @@
   </section>
 
   <section>
+    <h2 class="revelar">O espaço</h2>
+    <p class="revelar a1">O atendimento presencial acontece em um consultório na Galeria Joana d’Arc, no Pina, em Recife. Penso o espaço como parte do trabalho: um lugar de escuta, protegido pelo sigilo, onde cada um pode falar de si no seu tempo. Para as crianças, o espaço também acolhe o brincar — jogos, desenhos e histórias são, para elas, um modo de dizer o que ainda não se diz em palavras.</p>
+    <div class="espaco-fotos">
+      <img class="revelar-foto" src="fotos/espaco-1.jpg" alt="O consultório: o sofá onde acontecem as sessões, em sala de parede de tijolos e luz baixa">
+      <img class="revelar-foto a1" src="fotos/espaco-2.jpg" alt="Detalhe do consultório: a luminária colorida e as plantas ao lado do sofá">
+    </div>
+    <p class="revelar" style="margin-top:1.2rem; color:var(--suave)">Galeria Joana d’Arc — Av. Herculano Bandeira, 513, Pina, Recife.</p>
+  </section>
+
+  <section>
     <h2 class="revelar">Sobre Raiza Cardoso</h2>
     <div class="colunas inv estica">
     <img class="foto-lado revelar-foto" src="fotos/raiza-retrato-2.jpg" alt="Retrato de Raiza Cardoso">
@@ -180,6 +193,7 @@
     </div></div></div>
     <div class="faq-item revelar a1"><button class="faq-q" aria-expanded="false">As sessões são on-line ou presenciais?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p>Os atendimentos podem ser presenciais ou on-line. O presencial é na Galeria Joana d'Arc — Av. Herculano Bandeira, 513, Pina, Recife.</p>
     </div></div></div>
+    <div class="faq-item revelar"><button class="faq-q" aria-expanded="false">Você atende por convênio?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p>Não. As sessões são particulares — e, se o seu plano oferecer reembolso para atendimentos fora da rede credenciada, você pode verificar com ele como solicitar.</p></div></div></div>
     <div class="faq-item revelar a2"><button class="faq-q" aria-expanded="false">Como agendo uma primeira conversa?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p>Pelo WhatsApp. Será um prazer receber você e conversar sobre o atendimento.</p>
     </div></div></div>
   </section>
