@@ -118,7 +118,14 @@
 @media (prefers-reduced-motion: reduce){.revelar-foto{opacity:1;transform:none;transition:none}}
 @media (max-width:760px){ .colunas.inv{grid-template-columns:1fr} }
 </style>
-  <script>if('scrollRestoration' in history)history.scrollRestoration='manual';</script>
+  <script>
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+if(!location.hash){
+  window.addEventListener('pageshow',function(){window.scrollTo(0,0);});
+  window.addEventListener('load',function(){setTimeout(function(){window.scrollTo(0,0);},50);});
+  window.addEventListener('beforeunload',function(){window.scrollTo(0,0);});
+}
+</script>
 </head>
 <body>
 
