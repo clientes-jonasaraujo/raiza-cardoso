@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
-  :root{--papel:#fff8ea; --tinta:#1f3017; --suave:#5d6c54; --linha:#e7dfc8; --destaque:#9a4a21; --amarelo:#f2b705; --cartao:#f4eee1}
+  :root{--papel:#faefd6; --tinta:#1f3017; --suave:#5d6c54; --linha:#e9dcbb; --destaque:#9a4a21; --amarelo:#f2b705; --cartao:#f3e7cb}
   *{box-sizing:border-box; margin:0; padding:0}
   body{background:var(--papel); color:var(--tinta); font-family:"DM Sans",sans-serif; line-height:1.55; font-size:17px}
   h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif; line-height:1.1}
@@ -47,10 +47,14 @@
   .texto{max-width:760px; color:#333a2c; display:flex; flex-direction:column; gap:1rem}
   .faq-item{border-bottom:1px solid var(--linha); padding:1rem 0}
   .faq-q{all:unset; box-sizing:border-box; cursor:pointer; display:flex; justify-content:space-between; align-items:baseline; gap:1rem; width:100%;  font-weight:700; font-family:"Bricolage Grotesque",sans-serif; font-size:1.05rem}
+  .faq-q{transition:color .25s}
+  .faq-item:hover .faq-q, .faq-item.aberto .faq-q{color:var(--destaque)}
+  .faq-a .f-maior{font-size:1.1rem; font-weight:600; color:var(--tinta); line-height:1.45}
+  .faq-a .f-menor{display:block; margin-top:.35rem; color:var(--suave); font-size:.97rem}
   .faq-icone{color:var(--destaque); font-weight:400; transition:transform .35s}
   .faq-item.aberto .faq-icone{transform:rotate(45deg)}
   .faq-item.aberto .faq-a{grid-template-rows:1fr}
-.faq-a{display:grid; grid-template-rows:0fr; transition:grid-template-rows .45s cubic-bezier(.22,.61,.36,1)}
+.faq-a{display:grid; grid-template-rows:0fr; transition:grid-template-rows .6s cubic-bezier(.25,.6,.25,1)}
   .faq-a-in{overflow:hidden; min-height:0}
   .faq-a p{margin-top:.6rem; color:#3c4234; max-width:720px}
 
@@ -71,11 +75,11 @@
   @media (max-width:760px){ .colunas{grid-template-columns:1fr; gap:1.4rem} .colunas .foto-lado{grid-column:1; grid-row:auto; aspect-ratio:4/3.4} .colunas .miolo{grid-column:1; grid-row:auto} section{padding:2.6rem 0} .preco-cedo{flex-direction:column; align-items:flex-start} .fixo{right:.8rem; bottom:.8rem; padding:.8rem 1.2rem; font-size:.95rem} }
 
 /* Kit de animação ao rolar (padrão do serviço) */
-.revelar{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+.revelar{opacity:0;transform:translateY(16px);transition:opacity 1.15s cubic-bezier(.25,.6,.25,1),transform 1.15s cubic-bezier(.25,.6,.25,1)}
 .revelar.visivel{opacity:1;transform:none}
-.revelar.a1{transition-delay:90ms}
-.revelar.a2{transition-delay:180ms}
-.revelar.a3{transition-delay:270ms}
+.revelar.a1{transition-delay:140ms}
+.revelar.a2{transition-delay:280ms}
+.revelar.a3{transition-delay:420ms}
 @media (prefers-reduced-motion: reduce){.revelar{opacity:1;transform:none;transition:none}}
 
 
@@ -92,7 +96,7 @@
 
   img{-webkit-user-drag:none; -webkit-touch-callout:none; user-select:none}
 /* Fotos: fade + zoom suave ao entrar na tela */
-.revelar-foto{opacity:0;transform:scale(1.045);transition:opacity .9s cubic-bezier(.22,.61,.36,1),transform .9s cubic-bezier(.22,.61,.36,1)}
+.revelar-foto{opacity:0;transform:scale(1.04);transition:opacity 1.5s cubic-bezier(.25,.6,.25,1),transform 1.5s cubic-bezier(.25,.6,.25,1)}
 .revelar-foto.visivel{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){.revelar-foto{opacity:1;transform:none;transition:none}}
 </style>
@@ -187,16 +191,16 @@
 
   <section>
     <h2 class="revelar">Perguntas frequentes</h2>
-    <div class="faq-item revelar"><button class="faq-q" aria-expanded="false">Como saber se meu filho precisa de acompanhamento?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p>Mudanças de comportamento, dificuldades de relacionamento, questões emocionais, dificuldades escolares e de desenvolvimento podem indicar a necessidade de uma escuta profissional. Perdas, separação dos pais, mudanças de escola ou de cidade e a chegada de novos membros à família também podem mobilizar emocionalmente a criança.</p>
+    <div class="faq-item revelar"><button class="faq-q" aria-expanded="false">Como saber se meu filho precisa de acompanhamento?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">Mudanças de comportamento, dificuldades de relacionamento, questões emocionais, dificuldades escolares e de desenvolvimento podem indicar a necessidade de uma escuta profissional.</span><span class="f-menor">Perdas, separação dos pais, mudanças de escola ou de cidade e a chegada de novos membros à família também podem mobilizar emocionalmente a criança.</span></p>
     </div></div></div>
-    <div class="faq-item revelar a1"><button class="faq-q" aria-expanded="false">O adolescente precisa querer fazer terapia?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p>Muitas vezes a busca parte dos pais, e o jovem pode chegar com dúvidas ou resistência. Num espaço livre de julgamentos, ele pode descobrir suas próprias possibilidades de expressão — o desejo de estar em análise também pode ser construído ao longo do encontro.</p>
+    <div class="faq-item revelar a1"><button class="faq-q" aria-expanded="false">O adolescente precisa querer fazer terapia?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">Muitas vezes a busca parte dos pais, e o jovem pode chegar com dúvidas ou resistência.</span><span class="f-menor">Num espaço livre de julgamentos, ele pode descobrir suas próprias possibilidades de expressão — o desejo de estar em análise também pode ser construído ao longo do encontro.</span></p>
     </div></div></div>
-    <div class="faq-item revelar a2"><button class="faq-q" aria-expanded="false">Quanto tempo dura o tratamento?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p>Cada processo acompanha o tempo e as particularidades de cada pessoa. As sessões têm 40 minutos, e a frequência é construída considerando as necessidades de cada acompanhamento, conversada também com a família, quando é o caso.</p>
+    <div class="faq-item revelar a2"><button class="faq-q" aria-expanded="false">Quanto tempo dura o tratamento?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">Cada processo acompanha o tempo e as particularidades de cada pessoa.</span><span class="f-menor">As sessões têm 40 minutos, e a frequência é construída considerando as necessidades de cada acompanhamento, conversada também com a família, quando é o caso.</span></p>
     </div></div></div>
-    <div class="faq-item revelar a1"><button class="faq-q" aria-expanded="false">As sessões são on-line ou presenciais?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p>Os atendimentos podem ser presenciais ou on-line. O presencial é na Galeria Joana d'Arc — Av. Herculano Bandeira, 513, Pina, Recife.</p>
+    <div class="faq-item revelar a1"><button class="faq-q" aria-expanded="false">As sessões são on-line ou presenciais?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">Os atendimentos podem ser presenciais ou on-line.</span><span class="f-menor">O presencial é na Galeria Joana d'Arc — Av. Herculano Bandeira, 513, Pina, Recife.</span></p>
     </div></div></div>
-    <div class="faq-item revelar"><button class="faq-q" aria-expanded="false">Você atende por convênio?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p>Não. As sessões são particulares — e, se o seu plano oferecer reembolso para atendimentos fora da rede credenciada, você pode verificar com ele como solicitar.</p></div></div></div>
-    <div class="faq-item revelar a2"><button class="faq-q" aria-expanded="false">Como agendo uma primeira conversa?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p>Pelo WhatsApp. Será um prazer receber você e conversar sobre o atendimento.</p>
+    <div class="faq-item revelar"><button class="faq-q" aria-expanded="false">Você atende por convênio?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">Não. As sessões são particulares.</span><span class="f-menor">Se o seu plano oferecer reembolso para atendimentos fora da rede credenciada, você pode verificar com ele como solicitar.</span></p></div></div></div>
+    <div class="faq-item revelar a2"><button class="faq-q" aria-expanded="false">Como agendo uma primeira conversa?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">Pelo WhatsApp.</span><span class="f-menor">Será um prazer receber você e conversar sobre o atendimento.</span></p>
     </div></div></div>
   </section>
 
