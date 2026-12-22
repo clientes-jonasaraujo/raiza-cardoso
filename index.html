@@ -70,7 +70,7 @@
   .final{text-align:center; max-width:700px; margin:0 auto}
   .final h2::after{left:50%; transform:translateX(-50%)}
   .final .intro{margin-left:auto; margin-right:auto}
-  .final .frase-maior{font-size:1.3rem; font-weight:600; color:var(--tinta); line-height:1.4}
+  .final .frase-maior{font-size:1.12rem; font-weight:600; color:var(--tinta); line-height:1.45}
   footer{border-top:1px solid var(--linha); padding:2rem 0 1.2rem; color:var(--suave); font-size:.92rem}
   footer p+p{margin-top:.45rem}
   .endereco{white-space:nowrap}
@@ -82,9 +82,9 @@
   @media (max-width:760px){
     .espaco-fotos{grid-template-columns:1fr} footer{padding-bottom:5.6rem} }
   footer strong{color:var(--tinta)}
-  @media (max-width:760px){ .hero{display:flex; flex-direction:column; padding:2.2rem 0 2.2rem} .hero img{order:-1; aspect-ratio:4/3.4; margin:0 0 1.5rem} .wrap{padding:0 1.25rem} }
+  @media (max-width:760px){ .hero{display:flex; flex-direction:column; padding:2.2rem 0 2.2rem} .hero>div{display:contents} .hero .rotulo{order:1} .hero h1{order:2} .hero img{order:3; aspect-ratio:4/3.4; margin:1.4rem 0 1.2rem} .hero .nome{order:4} .hero .publicos{order:5} .hero .preco{order:6} .hero .btn{order:7} .wrap{padding:0 1.25rem} }
   @media (max-width:1024px){ .hero{gap:1.6rem} .colunas{gap:1.6rem} }
-  @media (max-width:760px){ .colunas{grid-template-columns:1fr; gap:1.4rem} .colunas .foto-lado{grid-column:1; grid-row:auto; aspect-ratio:4/3.4} .colunas .miolo{grid-column:1; grid-row:auto} section{padding:2.6rem 0} .preco-cedo{flex-direction:column; align-items:flex-start} .fixo{left:0; right:0; bottom:0; border-radius:18px 18px 0 0; text-align:center; padding:.68rem 1rem calc(.68rem + env(safe-area-inset-bottom)); font-size:.98rem} }
+  @media (max-width:760px){ .colunas{grid-template-columns:1fr; gap:1.4rem} .colunas .foto-lado{grid-column:1; grid-row:auto; aspect-ratio:4/3.4} .colunas .miolo{grid-column:1; grid-row:auto} section{padding:2.6rem 0} .preco-cedo{flex-direction:column; align-items:flex-start} .fixo{left:0; right:0; bottom:0; border-radius:18px 18px 0 0; text-align:center; padding:.5rem 1rem calc(.5rem + env(safe-area-inset-bottom)); font-size:.95rem; line-height:1.2} }
 
 /* Kit de animação ao rolar (padrão do serviço) */
 .revelar{opacity:0;transform:translateY(16px);transition:opacity 1.15s cubic-bezier(.25,.6,.25,1),transform 1.15s cubic-bezier(.25,.6,.25,1)}
@@ -233,7 +233,8 @@
 <footer>
   <div class="wrap">
     <p class="f-nome"><strong>Raiza Cardoso</strong></p>
-    <p>Psicóloga clínica · CRP 02/20053 · Psicoterapia on-line e presencial</p>
+    <p>Psicóloga clínica · CRP 02/20053</p>
+    <p>Psicoterapia on-line e presencial</p>
     <p>Atendimento presencial: Galeria Joana d'Arc — Av. Herculano Bandeira, 513, Pina, Recife</p>
     <p>On-line para todo o Brasil</p>
     <p class="credito">Site criado por <a href="https://sites.jonasaraujo.com" target="_blank" rel="noopener">Jonas Araújo</a></p>
