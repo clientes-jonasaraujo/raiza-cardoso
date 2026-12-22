@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Psicoterapia On-line e Presencial | Raiza Cardoso</title>
+<meta name="description" content="Psicoterapia com orientação psicanalítica para crianças, adolescentes e adultos, on-line e presencial. Raiza Cardoso, psicóloga clínica, CRP 02/20053.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+  :root{--papel:#f7f3ec; --tinta:#1b1a16; --suave:#6f6a5e; --linha:#ded5c4; --destaque:#7a4a2b; --amarelo:#f2b705}
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{background:var(--papel); color:var(--tinta); font-family:"DM Sans",sans-serif; line-height:1.55; font-size:17px}
+  h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif; line-height:1.1}
+  .faixa{background:var(--tinta); color:#f7f3ec; text-align:center; font-size:.82rem; padding:.55rem 1rem}
+  .faixa strong{color:var(--amarelo)}
+  .pendente{background:#fdf0d5; border:1px dashed #b98a1c; border-radius:10px; padding:.5rem .8rem; font-size:.9rem; display:inline-block}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 1.25rem}
+  .hero{display:grid; grid-template-columns:1.15fr .85fr; gap:2.2rem; align-items:center; padding:3.6rem 0 3rem}
+  .rotulo{font-size:.8rem; letter-spacing:.18em; text-transform:uppercase; color:var(--destaque); font-weight:700; margin-bottom:.9rem}
+  .hero h1{font-size:clamp(2.2rem,5.4vw,3.6rem); font-weight:800}
+  .hero .quem{margin-top:1rem; font-size:1.08rem; color:#3c382f; max-width:560px}
+  .hero img{width:100%; border-radius:20px; display:block; aspect-ratio:4/4.4; object-fit:cover}
+  .foto-secao{width:100%; border-radius:16px; display:block; aspect-ratio:16/10; object-fit:cover; margin-bottom:1.6rem}
+  .preco-cedo{margin-top:1.4rem; display:flex; flex-wrap:wrap; gap:1rem; align-items:center}
+  .btn{display:inline-block; padding:.9rem 1.55rem; border-radius:999px; text-decoration:none; font-weight:700; background:var(--tinta); color:var(--papel); border:1.5px solid var(--tinta)}
+  .btn:hover{background:var(--destaque); border-color:var(--destaque)}
+  .fixo{position:fixed; right:1rem; bottom:1rem; background:#20503c; color:#fff; border:none; z-index:20; box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  section{padding:3rem 0; border-top:1px solid var(--linha)}
+  section h2{font-size:clamp(1.6rem,3.4vw,2.3rem); font-weight:800; margin-bottom:.7rem}
+  section .intro{color:#3c382f; max-width:700px; margin-bottom:1.8rem}
+  .grade{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.1rem}
+  .cartao{background:#fff; border:1px solid var(--linha); border-radius:16px; padding:1.3rem}
+  .cartao h3{font-size:1.15rem; margin-bottom:.45rem}
+  .cartao p{font-size:.96rem; color:#454138}
+  .cartao .frase{font-family:"Bricolage Grotesque",sans-serif; font-weight:600; color:var(--destaque); margin-bottom:.5rem}
+  .texto{max-width:760px; color:#33302a; display:flex; flex-direction:column; gap:1rem}
+  details{border-bottom:1px solid var(--linha); padding:1rem 0}
+  details summary{cursor:pointer; font-weight:700; font-family:"Bricolage Grotesque",sans-serif; font-size:1.05rem}
+  details p{margin-top:.6rem; color:#3c382f; max-width:720px}
+  .final{text-align:left; max-width:700px}
+  footer{border-top:1px solid var(--linha); padding:2rem 0 5.5rem; color:var(--suave); font-size:.92rem}
+  footer strong{color:var(--tinta)}
+  @media (max-width:760px){ .hero{grid-template-columns:1fr; padding:2.6rem 0 2.2rem} .hero img{aspect-ratio:4/3} }
+
+/* Kit de animação ao rolar (padrão do serviço) */
+.revelar{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+.revelar.visivel{opacity:1;transform:none}
+.revelar.a1{transition-delay:90ms}
+.revelar.a2{transition-delay:180ms}
+.revelar.a3{transition-delay:270ms}
+@media (prefers-reduced-motion: reduce){.revelar{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+
+  <div class="hero">
+    <div>
+      <p class="rotulo">Psicoterapia · On-line e presencial</p>
+      <h1 class="revelar">Um espaço de escuta para cada fase da vida.</h1>
+      <p class="quem revelar a1"><strong>Raiza Cardoso</strong> · Psicóloga clínica · CRP 02/20053<br>
+      Psicoterapia com orientação psicanalítica para <strong>crianças, adolescentes e adultos</strong>.</p>
+      <div class="preco-cedo revelar a2">
+        <span style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:1.3rem">R$ 180 <span style="font-weight:600; font-size:.95rem; color:var(--suave)">/ sessão</span></span>
+        <span style="color:var(--suave); font-size:.95rem">Sessões de 40 minutos · frequência construída em conjunto</span>
+      </div>
+      <div class="preco-cedo revelar a3">
+        <a class="btn" href="https://wa.me/5521997431961?text=Ol%C3%A1!%20Vim%20pelo%20seu%20site%20e%20quero%20saber%20mais%20sobre%20a%20psicoterapia.">Conversar pelo WhatsApp</a>
+      </div>
+    </div>
+    <img src="fotos/raiza-retrato-1.jpg" alt="Retrato de Raiza Cardoso">
+  </div>
+
+  <section>
+    <h2 class="revelar">Para quem é</h2>
+    <p class="intro revelar a1">Cada fase da vida pede uma escuta própria. O trabalho se organiza em três frentes:</p>
+    <div class="grade">
+      <article class="cartao revelar">
+        <p class="frase">A criança brinca, o terapeuta escuta.</p>
+        <h3>Crianças</h3>
+        <p>No brincar — jogos, desenhos, tintas e livros — a criança expressa e elabora o que nem sempre consegue dizer em palavras. Os pais e responsáveis têm um espaço próprio de escuta e orientação, e os primeiros encontros acontecem com eles.</p>
+      </article>
+      <article class="cartao revelar a1">
+        <p class="frase">Um espaço para ser escutado.</p>
+        <h3>Adolescentes</h3>
+        <p>Um espaço próprio, livre de julgamentos, para expressar dúvidas e conflitos e construir caminhos para a identidade e a autonomia — com a privacidade do adolescente preservada e a família como apoio, sem invadir esse espaço.</p>
+      </article>
+      <article class="cartao revelar a2">
+        <p class="frase">Um espaço para falar de si.</p>
+        <h3>Adultos</h3>
+        <p>Escuta, acolhimento e construção de possibilidades para compreender experiências e encontrar novas formas de lidar com os desafios da vida. Não é preciso esperar as dificuldades se tornarem insuportáveis para buscar ajuda.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="revelar">Como funciona</h2>
+    <img class="foto-secao revelar" src="fotos/raiza-consultorio.jpg" alt="Raiza Cardoso em seu consultório">
+    <div class="grade">
+      <article class="cartao revelar">
+        <h3>A fala no centro</h3>
+        <p>Na Psicanálise, você é convidado a falar sobre o que pensa, sente, lembra e sonha, sem precisar organizar o discurso antes. A partir de uma escuta atenta e ética, o trabalho acompanha os sentidos que aparecem na fala, nos sonhos e nas repetições.</p>
+      </article>
+      <article class="cartao revelar a1">
+        <h3>Duração e frequência</h3>
+        <p>As sessões têm duração de 40 minutos. A frequência é conversada e definida em conjunto, considerando as necessidades e o momento de cada acompanhamento. Não há prazo previamente estabelecido.</p>
+      </article>
+      <article class="cartao revelar a2">
+        <h3>Sigilo</h3>
+        <p>Tudo o que é conversado é protegido pelo sigilo profissional, conforme o Código de Ética do Psicólogo, respeitando os limites éticos e legais.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="revelar">Sobre Raiza Cardoso</h2>
+    <img class="foto-secao revelar" src="fotos/raiza-retrato-2.jpg" alt="Retrato de Raiza Cardoso">
+    <div class="texto revelar a1">
+      <p>Sou psicóloga clínica, formada pela Universidade Federal de Pernambuco (UFPE) em 2016, e desenvolvo meu trabalho a partir da abordagem psicanalítica. Entendo a prática clínica como um trabalho que exige constante construção — por isso, meu percurso é fundamentado na formação continuada, na análise pessoal e na supervisão clínica.</p>
+      <p>Minha trajetória também é marcada pelo diálogo entre a Psicanálise e a Arte. Sou mestre em Estudos Contemporâneos das Artes pela Universidade Federal Fluminense (UFF), onde desenvolvi a pesquisa <em>Duas Atrizes: uma aproximação autoficcional</em>, explorando relações entre o teatro e a Psicanálise. Atualmente, aprofundo minha formação em Psicanálise com crianças no CPPL-PE.</p>
+      <p>Atendo crianças, adolescentes e adultos, considerando as particularidades de cada fase da vida e a singularidade de cada sujeito.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="revelar">Perguntas frequentes</h2>
+    <details class="revelar">
+      <summary>Como saber se meu filho precisa de acompanhamento?</summary>
+      <p>Mudanças de comportamento, dificuldades de relacionamento, questões emocionais, dificuldades escolares e de desenvolvimento podem indicar a necessidade de uma escuta profissional. Perdas, separação dos pais, mudanças de escola ou de cidade e a chegada de novos membros à família também podem mobilizar emocionalmente a criança.</p>
+    </details>
+    <details class="revelar a1">
+      <summary>O adolescente precisa querer fazer terapia?</summary>
+      <p>Muitas vezes a busca parte dos pais, e o jovem pode chegar com dúvidas ou resistência. Num espaço livre de julgamentos, ele pode descobrir suas próprias possibilidades de expressão — o desejo de estar em análise também pode ser construído ao longo do encontro.</p>
+    </details>
+    <details class="revelar a2">
+      <summary>Quanto tempo dura o tratamento?</summary>
+      <p>Cada processo acompanha o tempo e as particularidades de cada pessoa. As sessões têm 40 minutos, e a frequência é construída considerando as necessidades de cada acompanhamento, conversada também com a família, quando é o caso.</p>
+    </details>
+    <details class="revelar a1">
+      <summary>As sessões são on-line ou presenciais?</summary>
+      <p>Os atendimentos podem ser presenciais ou on-line. O presencial é na Galeria Joana d'Arc — Av. Herculano Bandeira, 513, Pina, Recife.</p>
+    </details>
+    <details class="revelar a2">
+      <summary>Como agendo uma primeira conversa?</summary>
+      <p>Pelo WhatsApp. Será um prazer receber você e conversar sobre o atendimento.</p>
+    </details>
+  </section>
+
+  <section id="agendar">
+    <div class="final revelar">
+      <h2 class="revelar">Será um prazer receber você</h2>
+      <p class="intro">Se você sente que é o momento de olhar com mais atenção para suas questões, sua história e seus sentimentos, a psicoterapia pode ser um espaço para iniciar esse percurso.</p>
+      <a class="btn" href="https://wa.me/5521997431961?text=Ol%C3%A1!%20Vim%20pelo%20seu%20site%20e%20quero%20saber%20mais%20sobre%20a%20psicoterapia.">Conversar pelo WhatsApp</a>
+    </div>
+  </section>
+
+</main>
+
+<a class="btn fixo" href="https://wa.me/5521997431961?text=Ol%C3%A1!%20Vim%20pelo%20seu%20site%20e%20quero%20saber%20mais%20sobre%20a%20psicoterapia.">WhatsApp</a>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Raiza Cardoso</strong> · Psicóloga clínica · CRP 02/20053 · Psicoterapia on-line e presencial</p>
+    <p style="margin-top:.4rem">Atendimento presencial: Galeria Joana d'Arc — Av. Herculano Bandeira, 513, Pina, Recife · On-line para todo o Brasil</p>
+  </div>
+</footer>
+
+<script>
+/* Kit de animação ao rolar (padrão do serviço) */
+(function(){
+  var els=document.querySelectorAll('.revelar');
+  if(!('IntersectionObserver' in window)){
+    els.forEach(function(el){el.classList.add('visivel');});
+    return;
+  }
+  var io=new IntersectionObserver(function(entradas){
+    entradas.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add('visivel');io.unobserve(en.target);}
+    });
+  },{threshold:0.12});
+  els.forEach(function(el){io.observe(el);});
+})();
+</script>
+</body>
+</html>
