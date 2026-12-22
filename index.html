@@ -41,9 +41,16 @@
   .cartao p{font-size:.96rem; color:#4a5040}
   .cartao .frase{font-family:"Bricolage Grotesque",sans-serif; font-weight:600; color:var(--destaque); margin-bottom:.5rem}
   .texto{max-width:760px; color:#333a2c; display:flex; flex-direction:column; gap:1rem}
-  details{border-bottom:1px solid var(--linha); padding:1rem 0}
-  details summary{cursor:pointer; font-weight:700; font-family:"Bricolage Grotesque",sans-serif; font-size:1.05rem}
-  details p{margin-top:.6rem; color:#3c4234; max-width:720px}
+  .faq-item{border-bottom:1px solid var(--linha); padding:1rem 0}
+  .faq-q{all:unset; box-sizing:border-box; cursor:pointer; display:flex; justify-content:space-between; align-items:baseline; gap:1rem; width:100%;  font-weight:700; font-family:"Bricolage Grotesque",sans-serif; font-size:1.05rem}
+  .faq-icone{color:var(--destaque); font-weight:400; transition:transform .35s}
+  .faq-item.aberto .faq-icone{transform:rotate(45deg)}
+  .faq-a{display:grid; grid-template-rows:0fr; transition:grid-template-rows .45s cubic-bezier(.22,.61,.36,1)}
+  .faq-a-in{overflow:hidden; min-height:0}
+  .faq-a p{margin-top:.6rem; color:#3c4234; max-width:720px}
+
+  
+  
   .final{text-align:left; max-width:700px}
   footer{border-top:1px solid var(--linha); padding:2rem 0 5.5rem; color:var(--suave); font-size:.92rem}
   footer strong{color:var(--tinta)}
@@ -138,26 +145,16 @@
 
   <section>
     <h2 class="revelar">Perguntas frequentes</h2>
-    <details class="revelar">
-      <summary>Como saber se meu filho precisa de acompanhamento?</summary>
-      <p>Mudanças de comportamento, dificuldades de relacionamento, questões emocionais, dificuldades escolares e de desenvolvimento podem indicar a necessidade de uma escuta profissional. Perdas, separação dos pais, mudanças de escola ou de cidade e a chegada de novos membros à família também podem mobilizar emocionalmente a criança.</p>
-    </details>
-    <details class="revelar a1">
-      <summary>O adolescente precisa querer fazer terapia?</summary>
-      <p>Muitas vezes a busca parte dos pais, e o jovem pode chegar com dúvidas ou resistência. Num espaço livre de julgamentos, ele pode descobrir suas próprias possibilidades de expressão — o desejo de estar em análise também pode ser construído ao longo do encontro.</p>
-    </details>
-    <details class="revelar a2">
-      <summary>Quanto tempo dura o tratamento?</summary>
-      <p>Cada processo acompanha o tempo e as particularidades de cada pessoa. As sessões têm 40 minutos, e a frequência é construída considerando as necessidades de cada acompanhamento, conversada também com a família, quando é o caso.</p>
-    </details>
-    <details class="revelar a1">
-      <summary>As sessões são on-line ou presenciais?</summary>
-      <p>Os atendimentos podem ser presenciais ou on-line. O presencial é na Galeria Joana d'Arc — Av. Herculano Bandeira, 513, Pina, Recife.</p>
-    </details>
-    <details class="revelar a2">
-      <summary>Como agendo uma primeira conversa?</summary>
-      <p>Pelo WhatsApp. Será um prazer receber você e conversar sobre o atendimento.</p>
-    </details>
+    <div class="faq-item revelar"><button class="faq-q" aria-expanded="false">Como saber se meu filho precisa de acompanhamento?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p>Mudanças de comportamento, dificuldades de relacionamento, questões emocionais, dificuldades escolares e de desenvolvimento podem indicar a necessidade de uma escuta profissional. Perdas, separação dos pais, mudanças de escola ou de cidade e a chegada de novos membros à família também podem mobilizar emocionalmente a criança.</p>
+    </div></div></div>
+    <div class="faq-item revelar a1"><button class="faq-q" aria-expanded="false">O adolescente precisa querer fazer terapia?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p>Muitas vezes a busca parte dos pais, e o jovem pode chegar com dúvidas ou resistência. Num espaço livre de julgamentos, ele pode descobrir suas próprias possibilidades de expressão — o desejo de estar em análise também pode ser construído ao longo do encontro.</p>
+    </div></div></div>
+    <div class="faq-item revelar a2"><button class="faq-q" aria-expanded="false">Quanto tempo dura o tratamento?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p>Cada processo acompanha o tempo e as particularidades de cada pessoa. As sessões têm 40 minutos, e a frequência é construída considerando as necessidades de cada acompanhamento, conversada também com a família, quando é o caso.</p>
+    </div></div></div>
+    <div class="faq-item revelar a1"><button class="faq-q" aria-expanded="false">As sessões são on-line ou presenciais?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p>Os atendimentos podem ser presenciais ou on-line. O presencial é na Galeria Joana d'Arc — Av. Herculano Bandeira, 513, Pina, Recife.</p>
+    </div></div></div>
+    <div class="faq-item revelar a2"><button class="faq-q" aria-expanded="false">Como agendo uma primeira conversa?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p>Pelo WhatsApp. Será um prazer receber você e conversar sobre o atendimento.</p>
+    </div></div></div>
   </section>
 
   <section id="agendar">
@@ -193,6 +190,24 @@
     });
   },{threshold:0.12});
   els.forEach(function(el){io.observe(el);});
+})();
+</script>
+
+<script>
+/* Acordeao de FAQ (padrao do servico): hover abre no desktop, toque no mobile, um aberto por vez */
+(function(){
+  var itens=[].slice.call(document.querySelectorAll('.faq-item'));
+  if(!itens.length) return;
+  function abrir(it){itens.forEach(function(o){var on=o===it; o.classList.toggle('aberto',on); o.querySelector('.faq-q').setAttribute('aria-expanded',on?'true':'false');});}
+  function fechar(it){it.classList.remove('aberto'); it.querySelector('.faq-q').setAttribute('aria-expanded','false');}
+  itens.forEach(function(it){it.querySelector('.faq-q').addEventListener('click',function(){it.classList.contains('aberto')?fechar(it):abrir(it);});});
+  if(window.matchMedia('(hover: hover) and (pointer: fine)').matches){
+    var t;
+    itens.forEach(function(it){
+      it.addEventListener('mouseenter',function(){clearTimeout(t); abrir(it);});
+      it.addEventListener('mouseleave',function(){t=setTimeout(function(){fechar(it);},250);});
+    });
+  }
 })();
 </script>
 </body>
