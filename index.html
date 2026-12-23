@@ -255,6 +255,7 @@ if(!location.hash){
     </div></div></div>
     <div class="faq-item revelar a1"><button class="faq-q" aria-expanded="false">As sessões são on-line ou presenciais?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">Os atendimentos podem ser presenciais ou on-line.</span><span class="f-menor">O presencial é na Galeria Joana d'Arc — Av. Herculano Bandeira, 513, Pina, Recife.</span></p>
     </div></div></div>
+    <div class="faq-item revelar a2"><button class="faq-q" aria-expanded="false">Quanto custa a sessão?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">R$ 180.</span><span class="f-menor">As sessões têm 40 minutos.</span></p></div></div></div>
     <div class="faq-item revelar"><button class="faq-q" aria-expanded="false">Você atende por convênio?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">Não. As sessões são particulares.</span><span class="f-menor">Se o seu plano oferecer reembolso para atendimentos fora da rede credenciada, você pode verificar com ele como solicitar.</span></p></div></div></div>
     <div class="faq-item revelar a2"><button class="faq-q" aria-expanded="false">Como agendo uma primeira conversa?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">Pelo WhatsApp.</span><span class="f-menor">Será um prazer receber você e conversar sobre o atendimento.</span></p>
     </div></div></div>
@@ -316,6 +317,25 @@ if(!location.hash){
     });
   }
 })();
+</script>
+
+<script>
+/* Conversao do Google Ads (campanha da Raiza, espelho da do Jonas):
+   o clique em qualquer botao de WhatsApp dispara a conversao.
+   PARA ATIVAR, quando a conta de anuncios dela for criada:
+   1. colar a tag do Google (gtag.js com o ID AW dela) no <head>;
+   2. preencher as duas constantes abaixo com o ID e o rotulo da acao
+      de conversao "Clique no WhatsApp" da conta dela.
+   Enquanto as constantes estiverem vazias, este script nao envia nada. */
+var ID_CONVERSAO_GOOGLE_ADS = "";
+var ROTULO_CONVERSAO_WHATSAPP = "";
+document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){
+  a.addEventListener('click', function(){
+    if (typeof gtag === "function" && ID_CONVERSAO_GOOGLE_ADS && ROTULO_CONVERSAO_WHATSAPP) {
+      gtag('event', 'conversion', {'send_to': ID_CONVERSAO_GOOGLE_ADS + '/' + ROTULO_CONVERSAO_WHATSAPP});
+    }
+  });
+});
 </script>
 
 <script>
